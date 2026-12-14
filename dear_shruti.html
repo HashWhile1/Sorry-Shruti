@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d18">
+<title>Dear Shruti ❤️</title>
+<style>
+  :root { --bg:#100d18; --panel:#1b1625; --pink:#ff8fb8; --soft:#ffd8e6; --muted:#b9aebe; }
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; color:#fff7fb; font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+    background:radial-gradient(ellipse at 50% 0%,#392039 0%,#191321 42%,var(--bg) 78%);
+    display:grid; place-items:center; padding:24px; overflow-x:hidden;
+  }
+  .stars { position:fixed; inset:0; pointer-events:none; overflow:hidden; opacity:.7 }
+  .star { position:absolute; width:3px;height:3px;border-radius:50%;background:#ffd9e8; animation:twinkle 3s infinite ease-in-out; }
+  @keyframes twinkle { 0%,100%{opacity:.2;transform:scale(.7)} 50%{opacity:1;transform:scale(1.3)} }
+  .wrap { width:min(100%,620px); position:relative; z-index:1 }
+  .terminal { background:#0b0a10;border:1px solid #493247;border-radius:16px;padding:18px 20px;box-shadow:0 18px 70px #0008;margin-bottom:22px }
+  .top { display:flex;gap:7px;margin-bottom:14px }
+  .dot { width:9px;height:9px;border-radius:50%;background:#ff7892 }
+  .dot:nth-child(2){background:#ffd27c}.dot:nth-child(3){background:#8ed6a7}
+  .termtext { color:#d9c9d9;font:13px/1.85 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap }
+  .pink { color:var(--pink) }.green{color:#9fe3b1}
+  .card { background:linear-gradient(145deg,#211a2b,#171320);border:1px solid #4a3045;border-radius:24px;padding:clamp(24px,6vw,42px);text-align:center;box-shadow:0 24px 90px #0007 }
+  .eyebrow { color:var(--pink);text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:700 }
+  h1 { font-family:Georgia,serif;font-weight:500;font-size:clamp(36px,8vw,56px);margin:12px 0 8px;letter-spacing:-.04em }
+  .sub { color:var(--muted);line-height:1.7;margin:0 auto 24px;max-width:440px }
+  button { border:0;border-radius:999px;padding:13px 21px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .2s,filter .2s }
+  button:hover { transform:translateY(-2px);filter:brightness(1.08) }
+  .primary { background:linear-gradient(100deg,#ff8fb8,#ffc0d7);color:#321a2b;box-shadow:0 8px 28px #ff8fb833 }
+  .secondary { background:#302638;color:#f6dce8;border:1px solid #65475d }
+  .actions { display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px }
+  .letter { display:none;text-align:left;margin-top:26px;padding:24px;border-radius:18px;background:#120f19;border:1px solid #493247;animation:rise .5s ease both }
+  .letter.show { display:block }
+  @keyframes rise { from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)} }
+  .letter p { color:#e8dce6;line-height:1.85;margin:0 0 14px }
+  .signature { color:var(--pink)!important;font-family:Georgia,serif;font-size:22px;margin-top:20px!important }
+  .code { margin-top:20px;background:#09090e;border:1px solid #34283a;border-radius:14px;padding:16px;text-align:left;color:#d9cce0;font:12px/1.8 ui-monospace,monospace;overflow:auto }
+  .footer { text-align:center;color:#85798a;font-size:11px;margin-top:18px }
+  .heart { display:inline-block;color:#ff8fb8;animation:beat 1.3s infinite }
+  @keyframes beat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} }
+  .response { min-height:24px;color:var(--soft);font-size:13px;margin-top:16px }
+  @media(max-width:480px){body{padding:16px}.terminal{padding:15px}.termtext{font-size:11px}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<main class="wrap">
+  <section class="terminal" aria-label="A little terminal">
+    <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="termtext"><span class="pink">$</span> ./DearShruti.exe
+<span class="green">✓</span> Loading courage...
+<span class="green">✓</span> Preparing an honest message...
+<span class="pink">!</span> One important person deserves an apology.</div>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">A little something for you</div>
+    <h1>Hey, Shruti <span class="heart">♥</span></h1>
+    <p class="sub">I could have sent a regular text, but I wanted to make something a little different. Take a moment and open it whenever you're ready.</p>
+    <button class="primary" id="openBtn">Open your message ✨</button>
+
+    <article class="letter" id="letter">
+      <p>Hey Shruti,</p>
+      <p>I know I messed up, and I'm genuinely sorry for making you feel bad. I don't want to brush it aside or make excuses.</p>
+      <p>You matter to me, and I value having you in my life. I may not always get everything right, but I do want to listen, understand, and do better.</p>
+      <p>I'm not expecting you to stop being upset instantly. Take the time you need. I just wanted you to know that this apology is real.</p>
+      <p class="signature">I'm sorry, Shruti. ❤️</p>
+      <div class="code"><span class="pink">const</span> myPromise = {<br>
+&nbsp;&nbsp;listenMore: <span class="green">true</span>,<br>
+&nbsp;&nbsp;makeExcuses: <span class="green">false</span>,<br>
+&nbsp;&nbsp;doBetter: <span class="green">true</span><br>
+};<br>
+<span class="pink">console</span>.log("No pressure. Just a sincere apology.");</div>
+      <div class="actions">
+        <button class="primary" id="forgiveBtn">A little less upset? ❤️</button>
+        <button class="secondary" id="timeBtn">I need some time</button>
+      </div>
+      <div class="response" id="response" aria-live="polite"></div>
+    </article>
+  </section>
+  <div class="footer">Made with care, not generated by an apology API. <span class="heart">♥</span></div>
+</main>
+<script>
+  const stars = document.getElementById('stars');
+  for (let i=0;i<55;i++) {
+    const s=document.createElement('span'); s.className='star';
+    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*3)+'s'; s.style.opacity=Math.random();
+    stars.appendChild(s);
+  }
+  document.getElementById('openBtn').addEventListener('click', () => {
+    document.getElementById('letter').classList.add('show');
+    document.getElementById('openBtn').textContent='Message opened ❤️';
+    document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  document.getElementById('forgiveBtn').addEventListener('click', () => {
+    document.getElementById('response').textContent='That would mean a lot. Thank you for hearing me. ❤️';
+    burstHearts();
+  });
+  document.getElementById('timeBtn').addEventListener('click', () => {
+    document.getElementById('response').textContent='Of course. Take all the time you need. I’ll be here when you’re ready.';
+  });
+  function burstHearts(){
+    for(let i=0;i<12;i++){
+      const h=document.createElement('span'); h.textContent='♥';
+      h.style.cssText=`position:fixed;left:${35+Math.random()*30}%;top:${45+Math.random()*20}%;z-index:5;color:#ff8fb8;font-size:${14+Math.random()*18}px;pointer-events:none;transition:all 1.2s ease;`;
+      document.body.appendChild(h);
+      requestAnimationFrame(()=>{h.style.transform=`translate(${(Math.random()-.5)*240}px,-${80+Math.random()*180}px) rotate(${Math.random()*80-40}deg)`;h.style.opacity='0'});
+      setTimeout(()=>h.remove(),1300);
+    }
+  }
+</script>
+</body>
+</html>
